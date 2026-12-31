@@ -40,7 +40,7 @@ Importing one icon adds about 1 KB to your bundle, not the whole set.
 npm install @smoothproject/icons
 ```
 
-The SVG files are in `svg/regular/` and `svg/medium/`: `heart.svg`, or `heart-solid.svg` for the solid variant.
+The SVG files are in `svg/<weight>/<variant>/`, for example `svg/regular/outlined/heart.svg` and `svg/regular/solid/heart.svg`.
 
 ## Contributing
 
