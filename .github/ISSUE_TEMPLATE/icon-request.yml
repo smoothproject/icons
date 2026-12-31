@@ -1,0 +1,24 @@
+name: Request an icon
+description: Ask for an icon that is missing from the set
+title: "Icon request: "
+labels: [icon request]
+body:
+  - type: input
+    id: icon
+    attributes:
+      label: Which icon do you need?
+      placeholder: A parking meter
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: Where would you use it?
+      description: The screen or product helps us draw the right thing.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples
+      description: Links or pictures of similar icons, if you have any.

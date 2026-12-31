@@ -1,0 +1,22 @@
+name: Report a problem
+description: An icon looks wrong, has the wrong name, or the package does not work
+title: "Problem: "
+labels: [bug]
+body:
+  - type: input
+    id: icon
+    attributes:
+      label: Icon name
+      description: As shown on the website, such as "arrow up". Leave empty if it is not about one icon.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Include the weight, variant and size if it is about how an icon looks. A screenshot helps.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      placeholder: 1.0.0

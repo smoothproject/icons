@@ -1,0 +1,36 @@
+{
+  "$comment": "Single source of design constraints. The linter enforces these; the build reads them.",
+  "grid": 24,
+  "viewBox": "0 0 24 24",
+  "style": "fill",
+  "weights": {
+    "regular": { "dir": "regular", "label": "Regular", "prefix": "sr" },
+    "medium": { "dir": "medium", "label": "Medium", "prefix": "sm" }
+  },
+  "defaultWeight": "regular",
+  "variants": {
+    "outlined": { "dir": "outlined", "label": "Outlined", "prefix": "" },
+    "solid": { "dir": "solid", "label": "Solid", "prefix": "s" }
+  },
+  "defaultVariant": "outlined",
+  "categories": {
+    "account-security": "Account & Security",
+    "arrows": "Arrows",
+    "bags-luggage": "Bags & Luggage",
+    "building-landscape": "Buildings & Landscape",
+    "chat-connectivity": "Chat & Connectivity",
+    "devices-hardware": "Devices & Hardware",
+    "emoji-faces": "Emoji & Faces",
+    "files-documents": "Files & Documents",
+    "finance-shopping": "Finance & Shopping",
+    "food-beverages": "Food & Beverages",
+    "home-appliances": "Home & Appliances",
+    "interface-actions": "Interface & Actions",
+    "layout-view": "Layout & View",
+    "media-playback": "Media & Playback",
+    "nature-weather": "Nature & Weather",
+    "text-editing": "Text & Editing",
+    "time-alerts": "Time & Alerts",
+    "transportation": "Transportation"
+  }
+}

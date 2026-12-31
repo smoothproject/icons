@@ -1,0 +1,5 @@
+packages:
+  - 'packages/*'
+allowBuilds:
+  # esbuild backs tsup, which bundles the package.
+  esbuild: true

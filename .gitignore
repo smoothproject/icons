@@ -1,0 +1,16 @@
+node_modules/
+.DS_Store
+*.log
+*.tgz
+*.tsbuildinfo
+.env*
+
+# Build output
+dist/
+
+# Generated from icons/ by pnpm build
+packages/react/src/
+packages/react/svg/
+
+# Local tools
+.claude/
