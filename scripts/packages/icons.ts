@@ -2,8 +2,8 @@
  * @smoothproject/icons: the plain SVG files and the list of what the set holds.
  * No framework, and no dependencies.
  *
- *   svg/<weight>/heart.svg, svg/<weight>/heart-solid.svg   without the Figma prefix
- *   dist/index.js, index.cjs, index.d.ts                   names, categories, weights, variants
+ *   svg/<weight>/<variant>/heart.svg       without the Figma prefix
+ *   dist/index.js, index.cjs, index.d.ts   names, categories, weights, variants
  */
 import { copyFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
@@ -17,21 +17,9 @@ export function buildIconsPackage(icons: Icon[]) {
   for (const dir of ['svg', 'dist']) rmSync(join(DIR, dir), { recursive: true, force: true })
   mkdirSync(join(DIR, 'dist'), { recursive: true })
 
-  // A solid file would silently overwrite an outlined icon already called that.
-  const names = new Set(icons.map((i) => i.name))
-  const clashes = icons.flatMap((i) =>
-    Object.keys(i.variants)
-      .filter((v) => v !== config.defaultVariant && names.has(`${i.name}-${v}`))
-      .map((v) => `${i.name}-${v}`),
-  )
-  if (clashes.length > 0) {
-    throw new Error(`Names collide with a solid drawing: ${clashes.join(', ')}. Rename the outlined icon.`)
-  }
-
   for (const icon of icons) {
     for (const { variant, weight, path } of allPaths(icon)) {
-      const suffix = variant === config.defaultVariant ? '' : `-${variant}`
-      const target = join(DIR, 'svg', weight, `${icon.name}${suffix}.svg`)
+      const target = join(DIR, 'svg', weight, variant, `${icon.name}.svg`)
       mkdirSync(dirname(target), { recursive: true })
       copyFileSync(path, target)
     }
