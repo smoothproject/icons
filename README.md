@@ -71,6 +71,19 @@ packages/react/                        the npm package, generated from icons/
 scripts/                               check, optimise and build
 ```
 
+### File names
+
+Files keep the names they have in Figma: a prefix for the weight and variant, then the icon name.
+
+| Prefix | Weight | Variant | Example |
+|---|---|---|---|
+| `sr-` | Regular | Outlined | `sr-heart.svg` |
+| `sm-` | Medium | Outlined | `sm-heart.svg` |
+| `srs-` | Regular | Solid | `srs-heart.svg` |
+| `sms-` | Medium | Solid | `sms-heart.svg` |
+
+These four files are one icon, `<Heart />`. The npm package drops the prefix.
+
 ## License
 
 [MIT](LICENSE)
