@@ -20,13 +20,23 @@ Fixes to the build scripts, the package or the docs are welcome as pull requests
 ```bash
 pnpm install
 pnpm build
+pnpm test
 ```
 
-`pnpm build` checks every SVG, generates the React components and bundles the
-package. Do not edit `packages/react/src/` or `packages/react/svg/`: both are
-generated.
+`pnpm build` checks every SVG and generates the packages. `pnpm test` then renders
+every icon. Do not edit `packages/react/src/`, `packages/icons/svg/` or any
+`dist/`: they are generated.
+
+## Adding a framework
+
+Every package is made from the same cleaned drawings, in two steps:
+
+1. Add a folder in `packages/` with its `package.json`, at the same version as the
+   others.
+2. Add a script in `scripts/packages/` that turns the drawings into components,
+   and call it from `scripts/build-icons.ts`. `react.ts` is the example to follow.
 
 ## Names
 
-An icon's name is part of the package, so renaming one breaks the code of anyone
+An icon's name is part of every package, so renaming one breaks the code of anyone
 using it. Renames only ship in major versions.

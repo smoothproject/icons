@@ -1,0 +1,46 @@
+{
+  "name": "@smoothproject/icons",
+  "version": "1.0.0-beta.1",
+  "description": "500 free icons as SVG files, in Regular and Medium weights.",
+  "license": "MIT",
+  "author": "Smoothproject",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smoothproject/icons.git",
+    "directory": "packages/icons"
+  },
+  "homepage": "https://github.com/smoothproject/icons#readme",
+  "bugs": "https://github.com/smoothproject/icons/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./svg/*": "./svg/*"
+  },
+  "files": [
+    "dist",
+    "svg",
+    "LICENSE",
+    "README.md"
+  ],
+  "keywords": [
+    "icons",
+    "svg",
+    "icon-set"
+  ]
+}

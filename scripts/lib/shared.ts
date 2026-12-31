@@ -6,8 +6,7 @@ const here = dirname(fileURLToPath(import.meta.url))
 
 export const ROOT = resolve(here, '../..')
 export const ICONS_DIR = join(ROOT, 'icons')
-export const PACKAGE_SRC = join(ROOT, 'packages/react/src')
-export const PACKAGE_SVG = join(ROOT, 'packages/react/svg')
+export const PACKAGES_DIR = join(ROOT, 'packages')
 
 type WeightKey = string
 type VariantKey = string

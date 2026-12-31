@@ -5,7 +5,7 @@ export default defineConfig({
   // consumer importing one icon never pulls in the rest. A single bundled
   // entry cannot achieve this: `Icon.displayName = '…'` is a module-scope
   // property mutation, which bundlers must treat as a side effect and preserve.
-  entry: ['src/index.ts', 'src/types.ts', 'src/metadata.ts', 'src/*.tsx'],
+  entry: ['src/index.ts', 'src/types.ts', 'src/*.tsx'],
   format: ['esm', 'cjs'],
   dts: true,
   clean: true,

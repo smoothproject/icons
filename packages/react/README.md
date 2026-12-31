@@ -1,17 +1,17 @@
-# Smoothproject Icons
+# Smoothproject Icons for React
 
 500 icons for React, drawn on a 24px grid in two weights, Regular and Medium. Free for personal and commercial use.
 
 ## Install
 
 ```bash
-npm install @smoothproject/icons
+npm install @smoothproject/icons-react
 ```
 
 ## Use
 
 ```tsx
-import { ArrowRight, Heart, Search } from '@smoothproject/icons'
+import { ArrowRight, Heart, Search } from '@smoothproject/icons-react'
 
 <ArrowRight />
 <ArrowRight size={32} color="tomato" />
@@ -38,25 +38,9 @@ Hide an icon that only decorates text, and name one that stands alone:
 <Search role="img" aria-label="Search" />
 ```
 
-## Plain SVG files
+## Other formats
 
-The same icons ship as files, for use without React:
-
-```
-@smoothproject/icons/svg/regular/heart.svg
-@smoothproject/icons/svg/medium/heart.svg
-@smoothproject/icons/svg/regular/heart-solid.svg
-```
-
-## Icon list
-
-Names, categories, weights and variants, for building a picker or a search:
-
-```tsx
-import { categories, icons } from '@smoothproject/icons/metadata'
-
-icons[0] // { name, componentName, category, variants }
-```
+Not using React? [`@smoothproject/icons`](https://www.npmjs.com/package/@smoothproject/icons) has the same icons as SVG files, with a list of their names and categories.
 
 ## License
 

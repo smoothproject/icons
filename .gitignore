@@ -10,7 +10,7 @@ dist/
 
 # Generated from icons/ by pnpm build
 packages/react/src/
-packages/react/svg/
+packages/icons/svg/
 
 # Local tools
 .claude/

@@ -2,18 +2,21 @@
 
 ![A grid of icons from the set](.github/preview.png)
 
-500 icons for React, drawn on a 24px grid in two weights, Regular and Medium. Free for personal and commercial use.
+500 icons, drawn on a 24px grid in two weights, Regular and Medium. Free for personal and commercial use.
 
-## Install
+| Package | For |
+|---|---|
+| [`@smoothproject/icons-react`](packages/react) | React components |
+| [`@smoothproject/icons`](packages/icons) | Plain SVG files and the icon list, for anything else |
+
+## React
 
 ```bash
-npm install @smoothproject/icons
+npm install @smoothproject/icons-react
 ```
 
-## Use
-
 ```tsx
-import { ArrowRight, Heart, Search } from '@smoothproject/icons'
+import { ArrowRight, Heart, Search } from '@smoothproject/icons-react'
 
 <ArrowRight />
 <ArrowRight size={32} color="tomato" />
@@ -31,34 +34,13 @@ import { ArrowRight, Heart, Search } from '@smoothproject/icons'
 Every other prop and the `ref` go to the `<svg>`, so `className`, `onClick` and `style` all work.
 Importing one icon adds about 1 KB to your bundle, not the whole set.
 
-## Accessibility
+## Any other project
 
-Hide an icon that only decorates text, and name one that stands alone:
-
-```tsx
-<button><Search aria-hidden="true" /> Search</button>
-<Search role="img" aria-label="Search" />
+```bash
+npm install @smoothproject/icons
 ```
 
-## Plain SVG files
-
-The same icons ship as files, for use without React:
-
-```
-@smoothproject/icons/svg/regular/heart.svg
-@smoothproject/icons/svg/medium/heart.svg
-@smoothproject/icons/svg/regular/heart-solid.svg
-```
-
-## Icon list
-
-Names, categories, weights and variants, for building a picker or a search:
-
-```tsx
-import { categories, icons } from '@smoothproject/icons/metadata'
-
-icons[0] // { name, componentName, category, variants }
-```
+The SVG files are in `svg/regular/` and `svg/medium/`: `heart.svg`, or `heart-solid.svg` for the solid variant.
 
 ## Contributing
 
@@ -67,7 +49,8 @@ Missing an icon, or found a problem? [Open an issue](https://github.com/smoothpr
 ```
 icons/<weight>/<variant>/<category>/   the SVG files, the only source
 icons.config.json                      grid, weights, variants and category names
-packages/react/                        the npm package, generated from icons/
+packages/icons/                        @smoothproject/icons
+packages/react/                        @smoothproject/icons-react
 scripts/                               check, optimise and build
 ```
 
@@ -82,7 +65,7 @@ Files keep the names they have in Figma: a prefix for the weight and variant, th
 | `srs-` | Regular | Solid | `srs-heart.svg` |
 | `sms-` | Medium | Solid | `sms-heart.svg` |
 
-These four files are one icon, `<Heart />`. The npm package drops the prefix.
+These four files are one icon, `<Heart />`. The npm packages drop the prefix.
 
 ## License
 

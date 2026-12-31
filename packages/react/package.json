@@ -1,5 +1,5 @@
 {
-  "name": "@smoothproject/icons",
+  "name": "@smoothproject/icons-react",
   "version": "1.0.0-beta.1",
   "description": "500 free icons for React, in Regular and Medium weights.",
   "license": "MIT",
@@ -21,33 +21,34 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
-    },
-    "./metadata": {
-      "types": "./dist/metadata.d.ts",
-      "import": "./dist/metadata.js",
-      "require": "./dist/metadata.cjs"
-    },
-    "./svg/*": "./svg/*"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
   },
   "files": [
     "dist",
-    "svg",
     "LICENSE",
     "README.md"
   ],
   "scripts": {
     "build": "tsup",
-    "prepublishOnly": "pnpm build"
+    "prepublishOnly": "pnpm build",
+    "test": "node test.mjs"
   },
   "peerDependencies": {
     "react": ">=16.8"
   },
   "devDependencies": {
+    "@smoothproject/icons": "workspace:*",
     "@types/react": "^19.0.2",
     "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "tsup": "^8.3.5",
     "typescript": "^5.7.2"
   },

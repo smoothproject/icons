@@ -13,16 +13,16 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { relative } from 'node:path'
-import { optimize } from 'svgo'
+import { optimize, type Config } from 'svgo'
 import { ICONS_DIR, allPaths, discoverIcons, toCurrentColor } from './lib/shared.ts'
 
 const checkOnly = process.argv.includes('--check')
 
-const config = {
+const config: Config = {
   multipass: true,
   plugins: [
     {
-      name: 'preset-default' as const,
+      name: 'preset-default',
       params: {
         overrides: {
           // Without a viewBox the icon cannot scale.
@@ -36,12 +36,12 @@ const config = {
         },
       },
     },
-    'removeDimensions' as const,
+    'removeDimensions',
     // clip-path goes with id: Figma wraps paths in a clip to the 24×24 frame,
     // which clips nothing. Stripping the id but not the reference left
     // clip-path="url(#a)" pointing at a deleted <clipPath>, which some
     // browsers render as nothing at all.
-    { name: 'removeAttrs' as const, params: { attrs: '(id|data-name|class|clip-path)' } },
+    { name: 'removeAttrs', params: { attrs: '(id|data-name|class|clip-path)' } },
   ],
 }
 

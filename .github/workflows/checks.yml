@@ -32,5 +32,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: SVG files are optimised
         run: pnpm optimise:icons --check
-      - name: Icons pass lint and the package builds
+      - name: Icons pass lint and the packages build
         run: pnpm build
+      - name: Every drawing renders in React
+        run: pnpm test
