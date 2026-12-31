@@ -182,11 +182,12 @@ for (const group of byGeometry.values()) {
 
 // ---- weight parity ---------------------------------------------------------
 // An icon drawn in one weight only is almost always a forgotten export, and
-// asking for the missing weight would quietly draw the other one.
+// asking for the missing weight would quietly draw the other one. Checked against
+// icons.config.json, not the folders found, or a whole missing weight would pass.
 
 for (const icon of sources) {
   for (const [variant, byWeight] of Object.entries(icon.variants)) {
-    for (const weight of weights.filter((w) => !byWeight[w])) {
+    for (const weight of Object.keys(config.weights).filter((w) => !byWeight[w])) {
       problems.push({
         file: icon.name,
         message: `No ${variant} drawing in ${config.weights[weight].label}. Add ${filePrefix(weight, variant)}${icon.name}.svg to ${config.weights[weight].dir}/${config.variants[variant].dir}/${icon.categories[variant]}/.`,
