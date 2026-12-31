@@ -13,9 +13,9 @@ npm install @smoothproject/icons
 ## Files
 
 ```
-@smoothproject/icons/svg/regular/heart.svg
-@smoothproject/icons/svg/medium/heart.svg
-@smoothproject/icons/svg/regular/heart-solid.svg
+@smoothproject/icons/svg/regular/outlined/heart.svg
+@smoothproject/icons/svg/medium/outlined/heart.svg
+@smoothproject/icons/svg/regular/solid/heart.svg
 ```
 
 Shapes use `currentColor`, so an icon placed inline in a page takes the text color.
