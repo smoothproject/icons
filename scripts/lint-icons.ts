@@ -18,6 +18,7 @@ import {
   discoverIcons,
   filePrefix,
   isKebabCase,
+  unsafeMarkup,
 } from './lib/shared.ts'
 
 type Problem = { file: string; message: string }
@@ -126,6 +127,14 @@ for (const icon of sources) {
         `${label}: viewBox is "${viewBox}", expected "${config.viewBox}". ` +
           `The build will centre it on a ${config.grid}×${config.grid} canvas — redraw it in Figma to fix properly.`,
       )
+    }
+
+    const unsafe = unsafeMarkup(svg)
+    if (unsafe) {
+      problems.push({
+        file: label,
+        message: `Only plain shapes are allowed. Remove: ${unsafe}`,
+      })
     }
 
     // These leak global CSS into the consumer's page and collide between icons.

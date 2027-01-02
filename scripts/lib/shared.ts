@@ -182,3 +182,30 @@ export function normalizeToGrid(svg: string, inner: string): string {
 function round(n: number): number {
   return Math.round(n * 1000) / 1000
 }
+
+const SHAPES = new Set(['svg', 'g', 'path', 'circle', 'rect', 'ellipse', 'line', 'polyline', 'polygon'])
+const ATTRIBUTES = new Set(
+  (
+    'xmlns viewBox width height x y x1 y1 x2 y2 cx cy r rx ry d points transform ' +
+    'fill fill-rule fill-opacity clip-rule opacity ' +
+    'stroke stroke-width stroke-linecap stroke-linejoin stroke-miterlimit stroke-opacity'
+  ).split(' '),
+)
+
+/**
+ * What an SVG holds besides plain shapes, or null. The files go into other
+ * people's pages and the markup into the React components, so a script, a link
+ * or an event handler in one would run there. Lists what is allowed rather than
+ * what is not, so anything unexpected fails.
+ */
+export function unsafeMarkup(svg: string): string | null {
+  const rest = svg.replace(/<\/?([a-zA-Z]+)((?:\s+[a-zA-Z:-]+="[^"]*")*)\s*\/?>/g, (tag, name, attributes) => {
+    if (!SHAPES.has(name)) return tag
+    for (const [, key, value] of attributes.matchAll(/([a-zA-Z:-]+)="([^"]*)"/g)) {
+      const plain = key === 'xmlns' ? value === 'http://www.w3.org/2000/svg' : /^[\w\s.,#()%+-]*$/.test(value)
+      if (!ATTRIBUTES.has(key) || !plain || /url\(/i.test(value)) return `${key}="${value}"`
+    }
+    return ''
+  })
+  return rest.trim().slice(0, 80) || null
+}
