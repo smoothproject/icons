@@ -42,6 +42,16 @@ npm install @smoothproject/icons
 
 The SVG files are in `svg/<weight>/<variant>/`, for example `svg/regular/outlined/heart.svg` and `svg/regular/solid/heart.svg`.
 
+## AI coding tools
+
+Add the skill, and Claude Code, Cursor and other AI tools will take their icons from this set:
+
+```bash
+npx skills add smoothproject/icons
+```
+
+Or copy [`SKILL.md`](skills/smoothproject-icons/SKILL.md) into your tool's skills folder.
+
 ## Contributing
 
 Missing an icon, or found a problem? [Open an issue](https://github.com/smoothproject/icons/issues/new/choose). To work on the code, see [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -52,6 +62,7 @@ icons.config.json                      grid, weights, variants and category name
 packages/icons/                        @smoothproject/icons
 packages/react/                        @smoothproject/icons-react
 scripts/                               check, optimise and build
+skills/                                the skill for AI coding tools
 ```
 
 ### File names
