@@ -9,7 +9,7 @@
     "url": "git+https://github.com/smoothproject/icons.git",
     "directory": "packages/react"
   },
-  "homepage": "https://github.com/smoothproject/icons#readme",
+  "homepage": "https://icons.smoothproject.net",
   "bugs": "https://github.com/smoothproject/icons/issues",
   "publishConfig": {
     "access": "public"
@@ -56,6 +56,11 @@
     "icons",
     "react",
     "svg",
-    "icon-set"
+    "icon-set",
+    "react-icons",
+    "svg-icons",
+    "free-icons",
+    "outline-icons",
+    "ui-icons"
   ]
 }

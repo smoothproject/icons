@@ -2,6 +2,8 @@
 
 500 icons as plain SVG files, drawn on a 24px grid in two weights, Regular and Medium. Free for personal and commercial use.
 
+**[Browse all icons at icons.smoothproject.net](https://icons.smoothproject.net)**
+
 Using React? Install [`@smoothproject/icons-react`](https://www.npmjs.com/package/@smoothproject/icons-react) instead.
 
 ## Install
