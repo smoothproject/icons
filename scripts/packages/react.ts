@@ -106,11 +106,11 @@ function componentSource(
   const propsType = multi ? `IconProps & VariantProps<${union}>` : 'IconProps'
   const variantArg = !multi ? '' : others.length > 0 ? `, variant = ${JSON.stringify(primary)}` : ', variant: _variant'
 
-  return `import { forwardRef } from 'react'
+  return `import * as React from 'react'
 import type { IconProps${multi ? ', VariantProps' : ''} } from './types'
 
-const ${componentName} = /* @__PURE__ */ forwardRef<SVGSVGElement, ${propsType}>(
-  ({ size = ${config.grid}, color = 'currentColor', weight = ${JSON.stringify(config.defaultWeight)}${variantArg}, ...props }, ref) => (
+const ${componentName} = /* @__PURE__ */ React.forwardRef<SVGSVGElement, ${propsType}>(
+  ({ size = ${config.grid}, color = 'currentColor', weight = ${JSON.stringify(config.defaultWeight)}${variantArg}, children, ...props }, ref) => (
     <svg
       ref={ref}
       xmlns="http://www.w3.org/2000/svg"
@@ -120,6 +120,7 @@ const ${componentName} = /* @__PURE__ */ forwardRef<SVGSVGElement, ${propsType}>
       fill={color}
       {...props}
     >
+      {children}
 ${rendered}
     </svg>
   ),
@@ -140,13 +141,13 @@ function typesSource(): string {
     .map((v) => JSON.stringify(v))
     .join(' | ')
 
-  return `import type { SVGProps } from 'react'
+  return `import type { ReactNode, SVGProps } from 'react'
 
 export type IconWeight = ${union}
 
 export type IconVariant = ${variants}
 
-export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'fill'> {
+export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'fill' | 'dangerouslySetInnerHTML'> {
   /** Width and height in pixels. Defaults to ${config.grid}. */
   size?: number | string
   /** Fill color. Defaults to "currentColor" so it inherits from CSS. */
@@ -156,6 +157,8 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'fill'> {
    * icon has not been drawn in the requested weight.
    */
   weight?: IconWeight
+  /** Drawn before the icon: a <title> or <desc> for screen readers, for example. */
+  children?: ReactNode
 }
 
 /**

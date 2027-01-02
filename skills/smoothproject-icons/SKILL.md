@@ -69,7 +69,7 @@ import { Heart, Search } from '@smoothproject/icons-react'
 | `size` | number or string | `24` |
 | `color` | any CSS color | `currentColor` |
 | `weight` | `"regular"` or `"medium"` | `"regular"` |
-| `variant` | `"outlined"` or `"solid"` | `"outlined"` |
+| `variant` | `"outlined"` or `"solid"`, only on icons with a solid drawing | `"outlined"`, except `StarHalf`, which is always solid |
 
 Only some icons have a solid drawing. They mention `"solid"` in
 `node_modules/@smoothproject/icons-react/dist/<Name>.d.ts`. Other props, such as
