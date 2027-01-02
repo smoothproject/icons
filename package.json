@@ -7,11 +7,12 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "pnpm lint:icons && pnpm build:icons && pnpm --filter \"./packages/*\" build",
+    "build": "pnpm build:icons && pnpm --filter \"./packages/*\" build",
     "test": "tsx scripts/test-unsafe-markup.ts && pnpm --filter \"./packages/*\" test",
     "lint:icons": "tsx scripts/lint-icons.ts",
     "optimise:icons": "tsx scripts/optimise-icons.ts",
-    "build:icons": "tsx scripts/build-icons.ts"
+    "build:icons": "pnpm lint:icons && tsx scripts/build-icons.ts",
+    "release:check": "pnpm optimise:icons --check && pnpm build && pnpm test"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

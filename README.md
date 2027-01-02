@@ -29,7 +29,7 @@ import { ArrowRight, Heart, Search } from '@smoothproject/icons-react'
 | `size` | number or string | `24` |
 | `color` | any CSS color | `currentColor` |
 | `weight` | `"regular"` or `"medium"` | `"regular"` |
-| `variant` | `"outlined"` or `"solid"`, only on icons with a solid drawing | `"outlined"` |
+| `variant` | `"outlined"` or `"solid"`, only on icons with a solid drawing | `"outlined"`, except `StarHalf`, which is always solid |
 
 Every other prop and the `ref` go to the `<svg>`, so `className`, `onClick` and `style` all work.
 Importing one icon adds about 1 KB to your bundle, not the whole set.

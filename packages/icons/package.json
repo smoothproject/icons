@@ -38,6 +38,9 @@
     "LICENSE",
     "README.md"
   ],
+  "scripts": {
+    "prepublishOnly": "pnpm -w release:check"
+  },
   "keywords": [
     "icons",
     "svg",

@@ -38,11 +38,11 @@
   ],
   "scripts": {
     "build": "tsup",
-    "prepublishOnly": "pnpm build",
+    "prepublishOnly": "pnpm -w release:check",
     "test": "node test.mjs"
   },
   "peerDependencies": {
-    "react": ">=16.8"
+    "react": ">=16.14"
   },
   "devDependencies": {
     "@smoothproject/icons": "workspace:*",

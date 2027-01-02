@@ -1,7 +1,9 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "jsx": "react-jsx",
+    // React.createElement rather than react/jsx-runtime, which React 16 and 17
+    // cannot load from an ES module.
+    "jsx": "react",
     "noEmit": true
   },
   "include": ["src", "tsup.config.ts"]
