@@ -4,6 +4,8 @@
 
 500 icons, drawn on a 24px grid in two weights, Regular and Medium. Free for personal and commercial use.
 
+**[Browse all icons at icons.smoothproject.net](https://icons.smoothproject.net)**
+
 | Package | For |
 |---|---|
 | [`@smoothproject/icons-react`](packages/react) | React components |
