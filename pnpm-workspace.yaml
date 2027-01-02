@@ -3,3 +3,10 @@ packages:
 allowBuilds:
   # esbuild backs tsup, which bundles the package.
   esbuild: true
+overrides:
+  # Build tools whose own dependencies have known vulnerabilities. Nothing here
+  # reaches the published packages.
+  css-select: ^7.0.0
+  css-what: ^8.1.0
+  domutils: ^4.2.0
+  esbuild: ^0.28.2
